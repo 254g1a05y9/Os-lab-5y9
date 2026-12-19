@@ -1,0 +1,72 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp1, *fp2;
+    char ch, source[100], destination[100];
+
+    printf("Enter source file name: ");
+    scanf("%99s", source);
+
+    printf("Enter destination file name: ");
+    scanf("%99s", destination);
+
+    fp1 = fopen(source, "r");
+
+    if (fp1 == NULL)
+    {
+        printf("Source file not found");
+        return 1;
+    }
+
+    fp2 = fopen(destination, "w");
+
+    if (fp2 == NULL)
+    {
+        printf("Cannot create destination file");
+        fclose(fp1);
+        return 1;
+    }
+
+    while ((ch = fgetc(fp1)) != EOF)
+    {
+        fputc(ch, fp2);
+    }
+
+    printf("File copied successfully");
+
+    fclose(fp1);
+    fclose(fp2);
+
+    return 0;
+}
+
+
+// ls 
+#include <stdio.h>
+#include <dirent.h>
+
+int main()
+{
+    DIR *dir;
+    struct dirent *entry;
+
+    dir = opendir(".");
+
+    if (dir == NULL)
+    {
+        printf("Unable to open directory");
+        return 1;
+    }
+
+    printf("Files in current directory:\n");
+
+    while ((entry = readdir(dir)) != NULL)
+    {
+        printf("%s\n", entry->d_name);
+    }
+
+    closedir(dir);
+
+    return 0;
+}
